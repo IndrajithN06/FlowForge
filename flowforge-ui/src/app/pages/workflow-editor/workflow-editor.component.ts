@@ -73,6 +73,7 @@ export class WorkflowEditorComponent implements OnInit {
   private dragging: { nodeId: string; offsetX: number; offsetY: number } | null = null;
   // Edge drawing state
   private drawingEdge: { sourceId: string } | null = null;
+  ghostEdgePath = signal<string | null>(null);
   selectedNodeId: string | null = null;
 
   ngOnInit() {
@@ -143,10 +144,29 @@ export class WorkflowEditorComponent implements OnInit {
         )
       }));
     }
+
+    if (this.drawingEdge) {
+      const src = this.graph().nodes.find(n => n.id === this.drawingEdge!.sourceId);
+      if (!src || !this.canvasRef?.nativeElement) return;
+
+      const rect = this.canvasRef.nativeElement.getBoundingClientRect();
+      const mx = event.clientX - rect.left;
+      const my = event.clientY - rect.top;
+      const x1 = src.position.x + 160;
+      const y1 = src.position.y + 36;
+      const cx = (x1 + mx) / 2;
+      this.ghostEdgePath.set(`M ${x1} ${y1} C ${cx} ${y1}, ${cx} ${my}, ${mx} ${my}`);
+    }
   }
 
   @HostListener('mouseup')
-  onMouseUp() { this.dragging = null; }
+  onMouseUp() {
+    this.dragging = null;
+    if (this.drawingEdge) {
+      this.drawingEdge = null;
+      this.ghostEdgePath.set(null);
+    }
+  }
 
   onCanvasClick() { this.selectedNodeId = null; }
 
@@ -174,6 +194,7 @@ export class WorkflowEditorComponent implements OnInit {
       }
     }
     this.drawingEdge = null;
+    this.ghostEdgePath.set(null);
   }
 
   deleteNode(nodeId: string) {

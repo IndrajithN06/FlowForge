@@ -48,6 +48,13 @@
               style="pointer-events:stroke;cursor:pointer"
               (click)="deleteEdge(edge.id)" />
       }
+      <!-- Ghost edge while drawing -->
+      @if (ghostEdgePath()) {
+        <path [attr.d]="ghostEdgePath()!"
+              fill="none" stroke="#6c5ce7" stroke-width="2"
+              stroke-dasharray="8,4" opacity="0.5"
+              pointer-events="none" />
+      }
     </svg>
 
     <!-- Nodes -->
