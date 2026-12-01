@@ -1,0 +1,51 @@
+<div class="page">
+  <div class="header">
+    <h1>My Workflows</h1>
+    <button class="btn btn-primary" (click)="openModal()">+ New Workflow</button>
+  </div>
+
+  @if (error()) {
+    <p class="error">{{ error() }}</p>
+  }
+
+  @if (loading()) {
+    <p>Loading...</p>
+  } @else if (workflows().length === 0) {
+    <div class="empty">
+      <p>No workflows yet. Create your first one!</p>
+    </div>
+  } @else {
+    @for (w of workflows(); track w.id) {
+      <div class="card">
+        <div>
+          <h3>{{ w.name }}</h3>
+          @if (w.description) {
+            <p style="margin: 0.25rem 0 0.5rem; color: #555;">{{ w.description }}</p>
+          }
+          <span class="meta">{{ w.versionCount }} version(s) · {{ w.runCount }} run(s)</span>
+        </div>
+        <button class="btn btn-danger" (click)="delete(w.id)">Delete</button>
+      </div>
+    }
+  }
+</div>
+
+@if (showModal()) {
+  <div class="modal-backdrop" (click)="showModal.set(false)">
+    <div class="modal" (click)="$event.stopPropagation()">
+      <h2 style="margin-top:0">New Workflow</h2>
+      <div class="form-group">
+        <label>Name *</label>
+        <input [(ngModel)]="newName" placeholder="e.g. Email Classifier" />
+      </div>
+      <div class="form-group">
+        <label>Description</label>
+        <textarea [(ngModel)]="newDesc" rows="3" placeholder="What does this workflow do?"></textarea>
+      </div>
+      <div class="modal-actions">
+        <button class="btn" (click)="showModal.set(false)">Cancel</button>
+        <button class="btn btn-primary" (click)="create()" [disabled]="!newName.trim()">Create</button>
+      </div>
+    </div>
+  </div>
+}
