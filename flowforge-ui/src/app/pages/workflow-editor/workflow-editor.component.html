@@ -1,0 +1,86 @@
+<!-- Toolbar -->
+<div class="toolbar">
+  <button class="btn btn-back" (click)="back()">← Back</button>
+  <h2>{{ workflowName() }}</h2>
+  @if (saved()) { <span class="saved-badge">✓ Saved</span> }
+  <button class="btn btn-save" (click)="save()" [disabled]="saving()">
+    {{ saving() ? 'Saving…' : 'Save' }}
+  </button>
+</div>
+
+<div class="body">
+  <!-- Node palette -->
+  <div class="palette">
+    <h3>Nodes</h3>
+    @for (entry of nodeTypes; track entry[0]) {
+      <div class="palette-node"
+           draggable="true"
+           (dragstart)="onPaletteDragStart($event, entry[0])">
+        <span class="node-dot" [style.background]="entry[1].color"></span>
+        {{ entry[1].label }}
+      </div>
+    }
+    <p style="font-size:0.75rem;color:#aaa;margin-top:1rem">Drag a node onto the canvas</p>
+  </div>
+
+  <!-- Canvas -->
+  <div class="canvas-wrap"
+       #canvas
+       (dragover)="onCanvasDragOver($event)"
+       (drop)="onCanvasDrop($event)"
+       (click)="onCanvasClick()">
+
+    <!-- Empty state -->
+    @if (graph().nodes.length === 0) {
+      <div class="empty-hint">
+        <p style="font-size:2rem">🎨</p>
+        <p style="font-weight:600;color:#999">Canvas is empty</p>
+        <p>Drag nodes from the left panel to get started</p>
+      </div>
+    }
+
+    <!-- Edges SVG layer -->
+    <svg class="edges">
+      @for (edge of graph().edges; track edge.id) {
+        <path [attr.d]="edgePath(edge)"
+              fill="none" stroke="#6c5ce7" stroke-width="2"
+              stroke-dasharray="6,3" opacity="0.8"
+              style="pointer-events:stroke;cursor:pointer"
+              (click)="deleteEdge(edge.id)" />
+      }
+    </svg>
+
+    <!-- Nodes -->
+    @for (node of graph().nodes; track node.id) {
+      <div class="node"
+           [class.selected]="selectedNodeId === node.id"
+           [style.left.px]="node.position.x"
+           [style.top.px]="node.position.y"
+           (mousedown)="onNodeMouseDown($event, node.id)">
+
+        <!-- Input port -->
+        @if (node.type !== 'input') {
+          <div class="port port-in"
+               (mousedown)="onPortMouseDown($event, node.id, 'in')"
+               (mouseup)="onPortMouseUp($event, node.id, 'in')">
+          </div>
+        }
+
+        <!-- Output port -->
+        @if (node.type !== 'output') {
+          <div class="port port-out"
+               (mousedown)="onPortMouseDown($event, node.id, 'out')"
+               (mouseup)="onPortMouseUp($event, node.id, 'out')">
+          </div>
+        }
+
+        <div class="node-header" [style.background]="nodeColor(node.type)">
+          <span>{{ nodeIcon(node.type) }}</span>
+          <span>{{ node.label }}</span>
+          <button class="node-delete" (click)="deleteNode(node.id)">✕</button>
+        </div>
+        <div class="node-body">{{ nodeDesc(node.type) }}</div>
+      </div>
+    }
+  </div>
+</div>

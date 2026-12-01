@@ -47,4 +47,12 @@ export class WorkflowService {
   delete(id: string): Observable<void> {
     return this.http.delete<void>(`${this.base}/${id}`);
   }
+
+  getGraph(id: string): Observable<{ graph: string }> {
+    return this.http.get<{ graph: string }>(`${this.base}/${id}/graph`);
+  }
+
+  saveGraph(id: string, graph: string): Observable<{ versionNumber: number }> {
+    return this.http.put<{ versionNumber: number }>(`${this.base}/${id}/graph`, { graph });
+  }
 }

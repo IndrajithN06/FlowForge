@@ -18,7 +18,7 @@
     @for (w of workflows(); track w.id) {
       <div class="card">
         <div>
-          <h3>{{ w.name }}</h3>
+          <h3 style="cursor:pointer;color:#6c5ce7" (click)="openEditor(w)">{{ w.name }}</h3>
           @if (w.description) {
             <p style="margin: 0.25rem 0 0.5rem; color: #555;">{{ w.description }}</p>
           }

@@ -1,6 +1,7 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { WorkflowService, Workflow } from '../../services/workflow.service';
 
 @Component({
@@ -31,6 +32,7 @@ import { WorkflowService, Workflow } from '../../services/workflow.service';
 })
 export class WorkflowsComponent implements OnInit {
   private svc = inject(WorkflowService);
+  private router = inject(Router);
 
   workflows = signal<Workflow[]>([]);
   loading = signal(true);
@@ -67,6 +69,10 @@ export class WorkflowsComponent implements OnInit {
       },
       error: () => this.error.set('Failed to create workflow')
     });
+  }
+
+  openEditor(w: Workflow) {
+    this.router.navigate(['/workflows', w.id], { state: { name: w.name } });
   }
 
   delete(id: string) {
