@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using FlowForge.Api.Data;
+using FlowForge.Api.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -50,6 +51,11 @@ builder.Services.AddCors(options =>
 
 // SignalR — powers real-time node execution updates
 builder.Services.AddSignalR();
+
+// Execution engine
+builder.Services.AddHttpClient<GeminiService>();
+builder.Services.AddHttpClient("external");
+builder.Services.AddScoped<WorkflowExecutionService>();
 
 var app = builder.Build();
 

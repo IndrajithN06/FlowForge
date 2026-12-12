@@ -38,8 +38,8 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
         {
             e.HasKey(n => n.Id);
             e.Property(n => n.Status).HasConversion<string>();
-            e.Property(n => n.Input).HasColumnType("jsonb");
-            e.Property(n => n.Output).HasColumnType("jsonb");
+            e.Property(n => n.Input).HasColumnType("text");
+            e.Property(n => n.Output).HasColumnType("text");
         });
     }
 }

@@ -55,4 +55,41 @@ export class WorkflowService {
   saveGraph(id: string, graph: string): Observable<{ versionNumber: number }> {
     return this.http.put<{ versionNumber: number }>(`${this.base}/${id}/graph`, { graph });
   }
+
+  startRun(id: string, input: string): Observable<RunDetailResponse> {
+    return this.http.post<RunDetailResponse>(`${this.base}/${id}/runs`, { input });
+  }
+
+  getRuns(id: string): Observable<RunSummaryResponse[]> {
+    return this.http.get<RunSummaryResponse[]>(`${this.base}/${id}/runs`);
+  }
+}
+
+export interface RunSummaryResponse {
+  id: string;
+  status: string;
+  startedAt: string;
+  completedAt: string | null;
+  finalOutput: string | null;
+  errorMessage: string | null;
+}
+
+export interface RunDetailResponse {
+  id: string;
+  status: string;
+  initialInput: string | null;
+  finalOutput: string | null;
+  errorMessage: string | null;
+  startedAt: string;
+  completedAt: string | null;
+  nodeExecutions: NodeExecResponse[];
+}
+
+export interface NodeExecResponse {
+  nodeId: string;
+  nodeType: string;
+  status: string;
+  input: string | null;
+  output: string | null;
+  errorMessage: string | null;
 }

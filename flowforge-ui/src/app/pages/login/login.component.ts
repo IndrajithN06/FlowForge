@@ -9,21 +9,61 @@ import { AuthService } from '../../services/auth.service';
   imports: [CommonModule, FormsModule],
   templateUrl: './login.component.html',
   styles: `
-    .page { display: flex; align-items: center; justify-content: center; min-height: 100vh; background: #f5f5f5; }
-    .card { background: white; border-radius: 12px; padding: 2.5rem; width: 360px; box-shadow: 0 4px 20px rgba(0,0,0,0.1); }
-    h1 { margin: 0 0 0.25rem; font-size: 1.5rem; }
-    .sub { color: #888; margin-bottom: 2rem; font-size: 0.9rem; }
-    .form-group { margin-bottom: 1rem; }
-    label { display: block; margin-bottom: 0.4rem; font-weight: 500; font-size: 0.9rem; }
-    input { width: 100%; padding: 0.6rem 0.75rem; border: 1px solid #ddd; border-radius: 6px;
-            font-size: 0.95rem; box-sizing: border-box; }
-    .btn { width: 100%; padding: 0.7rem; border: none; border-radius: 6px; cursor: pointer;
-           font-size: 0.95rem; font-weight: 600; }
-    .btn-primary { background: #6c5ce7; color: white; }
-    .btn-primary:disabled { opacity: 0.6; cursor: default; }
-    .toggle { text-align: center; margin-top: 1rem; font-size: 0.9rem; color: #888; }
-    .toggle a { color: #6c5ce7; cursor: pointer; }
-    .error { color: #d63031; font-size: 0.85rem; margin-bottom: 1rem; }
+    :host { display: block; min-height: 100vh; overflow: auto; }
+    .page {
+      display: flex; align-items: center; justify-content: center; min-height: 100vh;
+      background: var(--bg);
+      background-image:
+        radial-gradient(ellipse 80% 60% at 20% 0%, rgba(124,109,245,0.18) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 50% at 80% 100%, rgba(0,210,160,0.1) 0%, transparent 60%);
+      padding: 2rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2.75rem 2.5rem;
+      width: 100%; max-width: 400px;
+      box-shadow: var(--shadow), 0 0 0 1px rgba(124,109,245,0.1);
+    }
+    .logo { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.5rem; }
+    .logo-icon {
+      width: 40px; height: 40px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--purple), #a855f7);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+    }
+    h1 { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.02em; color: var(--text); }
+    .sub { color: var(--text2); margin-bottom: 2rem; font-size: 0.875rem; margin-top: 0.4rem; }
+    .form-group { margin-bottom: 1.1rem; }
+    label { display: block; margin-bottom: 0.5rem; font-weight: 500; font-size: 0.8rem;
+            color: var(--text2); text-transform: uppercase; letter-spacing: 0.06em; }
+    input {
+      width: 100%; padding: 0.7rem 0.9rem;
+      background: var(--bg2); border: 1px solid var(--border);
+      border-radius: 10px; font-size: 0.95rem; color: var(--text);
+      font-family: inherit; transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    input::placeholder { color: var(--text3); }
+    input:focus { outline: none; border-color: var(--purple); box-shadow: 0 0 0 3px rgba(124,109,245,0.2); }
+    .btn {
+      width: 100%; padding: 0.8rem; border: none; border-radius: 10px;
+      cursor: pointer; font-size: 0.95rem; font-weight: 700;
+      font-family: inherit; transition: all 0.2s; margin-top: 0.5rem;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--purple), #9d6df7);
+      color: white; box-shadow: 0 4px 15px rgba(124,109,245,0.4);
+    }
+    .btn-primary:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(124,109,245,0.5); }
+    .btn-primary:active:not(:disabled) { transform: translateY(0); }
+    .btn-primary:disabled { opacity: 0.5; cursor: default; }
+    .toggle { text-align: center; margin-top: 1.5rem; font-size: 0.875rem; color: var(--text2); }
+    .toggle a { color: var(--purple-h); cursor: pointer; font-weight: 600; }
+    .toggle a:hover { color: var(--purple); }
+    .error { color: var(--red); font-size: 0.83rem; margin-bottom: 1rem;
+             background: rgba(255,79,107,0.1); border: 1px solid rgba(255,79,107,0.2);
+             border-radius: 8px; padding: 0.6rem 0.9rem; }
   `
 })
 export class LoginComponent {

@@ -35,7 +35,7 @@ namespace FlowForge.Api.Migrations
                         .HasColumnType("text");
 
                     b.Property<string>("Input")
-                        .HasColumnType("jsonb");
+                        .HasColumnType("text");
 
                     b.Property<string>("NodeId")
                         .IsRequired()
@@ -46,7 +46,7 @@ namespace FlowForge.Api.Migrations
                         .HasColumnType("text");
 
                     b.Property<string>("Output")
-                        .HasColumnType("jsonb");
+                        .HasColumnType("text");
 
                     b.Property<Guid>("RunId")
                         .HasColumnType("uuid");

@@ -432,3 +432,7 @@ flowforge-ui/.angular/
 flowforge-ui/dist/
 .env
 .env.*
+
+# Local secrets
+FlowForge.Api/appsettings.Development.json
+FlowForge.Api/appsettings.*.json

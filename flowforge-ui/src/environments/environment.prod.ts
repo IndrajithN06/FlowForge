@@ -1,6 +1,6 @@
 export const environment = {
   production: true,
-  apiUrl: 'REPLACE_WITH_RENDER_URL',
+  apiUrl: 'https://flowforge-api.onrender.com',
   supabaseUrl: 'https://vdhqtmqkifwepgdzcnmz.supabase.co',
-  supabaseAnonKey: 'REPLACE_WITH_SUPABASE_ANON_KEY',
+  supabaseAnonKey: 'sb_publishable_aZZM5vZbRCsR6xNY4AjIUw_nOJxlmZQ',
 };

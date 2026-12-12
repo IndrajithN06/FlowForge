@@ -1,7 +1,10 @@
 <div class="page">
   <div class="card">
-    <h1>FlowForge</h1>
-    <p class="sub">{{ mode === 'login' ? 'Sign in to your account' : 'Create an account' }}</p>
+    <div class="logo">
+      <div class="logo-icon">⚡</div>
+      <h1>FlowForge</h1>
+    </div>
+    <p class="sub">{{ mode === 'login' ? 'Sign in to your account' : 'Create your account' }}</p>
 
     @if (error) {
       <p class="error">{{ error }}</p>
@@ -17,12 +20,12 @@
     </div>
 
     <button class="btn btn-primary" (click)="submit()" [disabled]="loading || !email || !password">
-      {{ loading ? 'Please wait...' : (mode === 'login' ? 'Sign In' : 'Create Account') }}
+      {{ loading ? 'Please wait…' : (mode === 'login' ? 'Sign In' : 'Create Account') }}
     </button>
 
     <p class="toggle">
       @if (mode === 'login') {
-        No account? <a (click)="mode = 'signup'">Sign up</a>
+        No account? <a (click)="mode = 'signup'">Sign up free</a>
       } @else {
         Have an account? <a (click)="mode = 'login'">Sign in</a>
       }
