@@ -149,7 +149,12 @@ export class WorkflowsComponent implements OnInit {
     this.loading.set(true);
     this.svc.getAll().subscribe({
       next: (data) => { this.workflows.set(data); this.loading.set(false); },
-      error: (e) => { this.error.set('Failed to load workflows'); this.loading.set(false); }
+      error: (e) => {
+        const status = e?.status ?? 0;
+        const msg = e?.error?.detail ?? e?.error?.title ?? e?.message ?? '';
+        this.error.set(`Failed to load workflows (HTTP ${status}${msg ? ': ' + msg : ''})`);
+        this.loading.set(false);
+      }
     });
   }
 
